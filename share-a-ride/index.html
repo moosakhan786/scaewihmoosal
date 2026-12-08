@@ -1,1 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share a Ride | Cheaper, safer, shared daily travel in Lahore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10222f; --ink2:#4a5b68; --line:#d9e2e8; --bg:#f2f6f8; --card:#ffffff;
+  --teal:#117a6b; --teal-d:#0b5a4f; --sun:#f4b223; --sun-d:#b97f00;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);font-size:18px;line-height:1.55}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 56px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.02em}
 
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:800;font-size:24px}
+.logo i{width:38px;height:38px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.logo i::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--sun);box-shadow:-9px 0 0 -3px var(--teal)}
+.links{display:flex;gap:36px;font-weight:600;color:var(--ink2)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-block;font-weight:600;padding:14px 26px;border-radius:999px;background:var(--ink);color:#fff;border:2px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center;padding:44px 0 96px}
+.hero h1{font-size:76px;font-weight:800}
+.hero h1 span{display:block;color:var(--teal)}
+.hero p.lead{margin:26px 0 34px;font-size:22px;color:var(--ink2);max-width:30em}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.chips b{font-weight:600;font-size:15px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+
+/* ticket */
+.ticket{background:var(--card);border-radius:28px;box-shadow:0 30px 60px -30px rgba(16,34,47,.35);overflow:hidden;border:1px solid var(--line)}
+.t-top{padding:30px 34px 26px}
+.t-meta{display:flex;justify-content:space-between;font-size:15px;color:var(--ink2);font-weight:600}
+.route{margin:20px 0 4px;position:relative;padding-left:34px}
+.route::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px)}
+.route div{position:relative;font-family:var(--head);font-weight:700;font-size:24px;padding:6px 0}
+.route div::before{content:"";position:absolute;left:-34px;top:13px;width:19px;height:19px;border-radius:50%;border:4px solid var(--teal);background:#fff}
+.route div:last-child::before{background:var(--sun);border-color:var(--sun-d)}
+.seats{display:flex;align-items:center;gap:10px;margin-top:20px}
+.seat{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:16px}
+.seat:nth-child(1){background:var(--teal)}.seat:nth-child(2){background:#3a5a8c}.seat:nth-child(3){background:#8c5a7a}
+.seat.free{background:#fff;color:var(--ink2);border:2px dashed #9db0bc}
+.seats small{margin-left:8px;color:var(--ink2);font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;border-top:2px dashed var(--line);position:relative}
+.split::before,.split::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.split::before{left:-14px}.split::after{right:-14px}
+.split div{padding:24px 34px 30px}
+.split div+div{background:var(--ink);color:#fff}
+.split small{display:block;font-size:15px;opacity:.75}
+.split strong{display:block;font-family:var(--head);font-size:40px;font-weight:800;margin-top:2px}
+.split div:first-child strong{text-decoration:line-through;text-decoration-thickness:3px;color:var(--ink2)}
+.split div+div strong{color:var(--sun)}
+.note{padding:10px 34px;font-size:13px;color:var(--ink2);background:#eef3f6}
+
+/* sections */
+section{padding:88px 0}
+.dark{background:var(--ink);color:#fff}
+.dark .sub{color:#b4c3ce}
+h2{font-size:48px;font-weight:800;max-width:17em}
+.sub{margin-top:16px;font-size:20px;color:var(--ink2);max-width:36em}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid #35495a}
+.stats div{padding:30px 28px 0 0}
+.stats div+div{padding-left:28px;border-left:1px solid #35495a}
+.stats strong{display:block;font-family:var(--head);font-size:62px;font-weight:800;color:var(--sun);line-height:1}
+.stats span{display:block;margin-top:12px;color:#c9d5de;font-size:17px}
+.src{margin-top:34px;font-size:15px;color:#8fa3b2}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+.f:nth-child(1){grid-column:span 2;background:var(--teal);color:#fff;border-color:var(--teal)}
+.f:nth-child(1) p{color:#d4f0ea}
+.f h3{font-size:25px;margin:16px 0 8px}
+.f p{color:var(--ink2);font-size:17px}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--bg);display:grid;place-items:center;font-size:22px}
+.f:nth-child(1) .ic{background:rgba(255,255,255,.18)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:52px;counter-reset:s}
+.step{border-top:4px solid var(--sun);padding-top:20px;counter-increment:s}
+.step::before{content:counter(s);display:block;font-family:var(--head);font-size:44px;font-weight:800;color:var(--teal)}
+.step h3{font-size:23px;margin:6px 0 8px}
+.step p{color:var(--ink2);font-size:17px}
+
+.pay{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.pay b{padding:10px 20px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:600}
+
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--head);font-weight:800;font-size:26px}
+.m:nth-child(1) .av{background:#117a6b}.m:nth-child(2) .av{background:#5a58a8}.m:nth-child(3) .av{background:#9a7a12}
+.m:nth-child(4) .av{background:#8c4a78}.m:nth-child(5) .av{background:#2f6b8f}.m:nth-child(6) .av{background:#3f7a3a}
+.m:nth-child(7) .av{background:#a6502f}
+.m h3{font-size:23px;margin:16px 0 2px}
+.m p{color:var(--ink2);font-size:16px}
+.m.quote{background:var(--sun);border-color:var(--sun);display:flex;align-items:center}
+.m.quote p{color:var(--ink);font-family:var(--head);font-weight:700;font-size:22px;line-height:1.25}
+
+footer{background:var(--ink);color:#fff;padding:64px 0 40px}
+.fgrid{display:flex;justify-content:space-between;align-items:center;gap:40px}
+footer h2{font-size:42px}
+footer .legal{margin-top:44px;padding-top:24px;border-top:1px solid #35495a;color:#9fb1be;font-size:15px;display:flex;justify-content:space-between}
+footer .btn{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+footer .btn:hover{background:#fff;border-color:#fff;color:var(--ink)}
+
+@media (max-width:1000px){
+  .wrap{padding:0 24px}.links{display:none}
+  .hero,.stats,.feat,.steps,.team{grid-template-columns:1fr}
+  .f:nth-child(1){grid-column:auto}.hero h1{font-size:48px}h2{font-size:36px}
+  .stats div+div{padding-left:0;border-left:0}.fgrid,footer .legal{flex-direction:column;align-items:flex-start;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav>
+    <a class="logo" href="#top"><i></i>Share a Ride</a>
+    <div class="links">
+      <a href="#why">Why it matters</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#team">Our team</a>
+    </div>
+    <a class="btn" href="#join">Join the pilot</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Share the ride.<span>Split the fare.</span></h1>
+      <p class="lead">Cheaper, safer, shared daily travel for students and professionals in Lahore. Ride with verified people from your own university or workplace.</p>
+      <div class="cta">
+        <a class="btn" href="#join">Find a ride</a>
+        <a class="btn alt" href="#how">See how it works</a>
+      </div>
+      <div class="chips"><b>Verified riders and drivers</b><b>Women-only rides</b><b>Live trip sharing</b><b>Easypaisa and JazzCash</b></div>
+    </div>
+
+    <div class="ticket" aria-label="Example shared ride">
+      <div class="t-top">
+        <div class="t-meta"><span>Mon to Fri, 8:00 am</span><span>Same university group</span></div>
+        <div class="route"><div>Johar Town</div><div>University of Lahore</div></div>
+        <div class="seats">
+          <span class="seat">A</span><span class="seat">S</span><span class="seat">R</span><span class="seat free">+</span>
+          <small>3 of 4 seats taken</small>
+        </div>
+      </div>
+      <div class="split">
+        <div><small>Private ride</small><strong>Rs. 1,200</strong></div>
+        <div><small>Your share</small><strong>Rs. 300</strong></div>
+      </div>
+      <div class="note">Example fare to show how the split works.</div>
+    </div>
+  </div>
+
+  <section id="why" class="dark">
+    <div class="wrap">
+      <h2>Daily travel in Lahore costs too much and fails too often</h2>
+      <p class="sub">Existing apps mostly sell private rides, so the cost stays high for students. We asked 52 people what they need.</p>
+      <div class="stats">
+        <div><strong>65.4%</strong><span>face travel problems daily or several times a week</span></div>
+        <div><strong>78.8%</strong><span>would prefer a shared ride that saves money</span></div>
+        <div><strong>55.8%</strong><span>pick a cheaper shared ride over a private ride</span></div>
+        <div><strong>69.2%</strong><span>would pay extra for verified, tracked, AC rides</span></div>
+      </div>
+      <p class="src">Source: our survey of 52 respondents.</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built around trust, because trust is what riders ask for</h2>
+      <p class="sub">Verified IDs and live tracking are the top two things riders told us would make them feel safe.</p>
+      <div class="feat">
+        <div class="f"><div class="ic">✔</div><h3>Verified riders and drivers</h3><p>CNIC or university or office ID check, plus ratings and reviews after every ride.</p></div>
+        <div class="f"><div class="ic">÷</div><h3>Fair fare split</h3><p>A fare-split calculator so every passenger pays a fair share, far less than a private ride.</p></div>
+        <div class="f"><div class="ic">👥</div><h3>Trusted groups</h3><p>Rides are matched within the same university or workplace, on recurring daily routes.</p></div>
+        <div class="f"><div class="ic">♀</div><h3>Women-only rides</h3><p>A women-only or same-gender option for riders who want it.</p></div>
+        <div class="f"><div class="ic">📍</div><h3>Live trip sharing</h3><p>Live GPS tracking shared with family, with pick-up points close to home.</p></div>
+      </div>
+      <div class="pay"><span>Pay the way you already do:</span><b>Easypaisa</b><b>JazzCash</b><b>Cash</b></div>
+    </div>
+  </section>
+
+  <section id="how" style="background:#e6eef2">
+    <div class="wrap">
+      <h2>Four steps from sign-up to seat</h2>
+      <div class="steps">
+        <div class="step"><h3>Verify your ID</h3><p>Riders and drivers confirm who they are with an ID check.</p></div>
+        <div class="step"><h3>Post your route</h3><p>Add your daily route and time, or pick one that already exists.</p></div>
+        <div class="step"><h3>Get matched</h3><p>We match you with people from your university or workplace.</p></div>
+        <div class="step"><h3>Ride and split</h3><p>See your split fare before you go. Your first shared ride is free or discounted.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <h2>A team of students who live the problem</h2>
+      <p class="sub">We face these travel problems ourselves, so we are building the service we want to use.</p>
+      <div class="team">
+        <div class="m"><div class="av">S</div><h3>Shanzay Javeid</h3><p>Co-founder</p></div>
+        <div class="m"><div class="av">R</div><h3>Rashid Ali</h3><p>Co-founder</p></div>
+        <div class="m"><div class="av">S</div><h3>Saad</h3><p>Co-founder</p></div>
+        <div class="m"><div class="av">S</div><h3>Sami Ullah</h3><p>Co-founder</p></div>
+        <div class="m"><div class="av">M</div><h3>Muhammad Essa</h3><p>Co-founder</p></div>
+        <div class="m"><div class="av">A</div><h3>Aliza</h3><p>Co-founder</p></div>
+        <div class="m"><div class="av">I</div><h3>Ishrat Hussain</h3><p>Co-founder</p></div>
+        <div class="m quote"><p>Seven students from The University of Lahore, one shared ride at a time.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="join">
+  <div class="wrap">
+    <div class="fgrid">
+      <h2>Ready to share your next ride?</h2>
+      <a class="btn" href="#top">Join the pilot</a>
+    </div>
+    <div class="legal"><span>Share a Ride: cheaper, safer, shared travel in Lahore</span><span>The University of Lahore</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
