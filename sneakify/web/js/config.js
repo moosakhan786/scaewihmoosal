@@ -11,4 +11,4 @@ export const ADMIN_EMAIL = "moosakhan0318@gmail.com";
 
 
 // CHANGE YOUR FOOTER TEXT HERE
-export const FOOTER = "© Sneakify · Designed by Moosa, Uzaim, Abdullah, Hamza.., built in C++<, Presented To Ma'am Ayesha Inayat...!";
+export const FOOTER = "© Sneakify · Designed by Moosa, Uzaim, Abdullah, Hamza.., built in C++ , Presented To Ma'am Ayesha Inayat...!";
