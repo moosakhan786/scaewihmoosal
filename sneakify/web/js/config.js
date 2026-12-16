@@ -9,5 +9,4 @@ export const firebaseConfig = {
 };
 export const ADMIN_EMAIL = "moosakhan0318@gmail.com";
 
-// CHANGE YOUR FOOTER TEXT HERE
-export const FOOTER = "© 2026 Sneakify · Custom sneakers, designed by you";
+
